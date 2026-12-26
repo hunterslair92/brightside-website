@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <rect x="44" y="138" width="712" height="224" rx="10" fill="#141923"/>
+  <rect x="44" y="138" width="712" height="10" fill="#D97724"/>
+  <rect x="44" y="352" width="712" height="10" fill="#4A7CF0"/>
+  <polygon points="156.0,168.0 238.0,250.0 156.0,332.0 74.0,250.0" fill="#0B0F19" stroke="#D97724" stroke-width="5"/>
+  
+      <polygon points="156.0,224.9 186.5,250.1 177.9,250.1 156.0,232.9 134.1,250.1 125.5,250.1" fill="#D97724"/>
+      <rect x="136.1" y="254.1" width="8.6" height="19.9" fill="#FFFFFF"/>
+      <rect x="167.3" y="254.1" width="8.6" height="19.9" fill="#FFFFFF"/>
+      <rect x="148.7" y="254.1" width="14.6" height="7.3" fill="#4A7CF0"/>
+      <rect x="129.5" y="274.0" width="53.0" height="4.6" fill="#D97724"/>
+    
+  <text x="272" y="242" class="f-disp" font-size="88" letter-spacing="5" fill="#FFFFFF">BRIGHTSIDE</text>
+  <rect x="272" y="256" width="446" height="4" fill="#D97724"/>
+  <text x="272" y="296" class="f-disp-b" font-size="28" letter-spacing="5" fill="#D97724">CONSTRUCTION LLC</text>
+  <text x="718" y="294" text-anchor="end" class="f-mono" font-size="15" letter-spacing="2" fill="#4A7CF0">SLAB TO ROOF</text>
+  <text x="400" y="396" text-anchor="middle" class="f-mono" font-size="14" letter-spacing="3" fill="#64748B">936-648-0576  ·  SERVING COLDSPRING &amp; EAST TEXAS</text>
+
+</svg>

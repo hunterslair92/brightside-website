@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <polygon points="187.0,138.0 223.0,138.0 317.0,232.0 317.0,268.0 223.0,362.0 187.0,362.0 93.0,268.0 93.0,232.0" fill="#081878"/>
+  <polygon points="190.0,151.0 220.0,151.0 304.0,235.0 304.0,265.0 220.0,349.0 190.0,349.0 106.0,265.0 106.0,235.0" fill="#050E4D" stroke="#4DD0E8" stroke-width="4"/>
+  <polygon points="193.0,164.0 217.0,164.0 291.0,238.0 291.0,262.0 217.0,336.0 193.0,336.0 119.0,262.0 119.0,238.0" fill="none" stroke="#F5B700" stroke-width="2.5"/>
+  
+  <polygon points="209.03,203.63 180.81,254.03 201.98,254.03 190.89,296.37 229.19,243.95 208.02,243.95" fill="#4DD0E8"/>
+  <polygon points="209.07,225.27 194.02,252.15 205.31,252.15 199.39,274.73 219.82,246.77 208.53,246.77" fill="#F5B700"/>
+
+
+  <text x="364" y="228" class="f-disp" font-size="82" letter-spacing="4" fill="#081878">BRIGHTSIDE</text>
+  <rect x="364" y="244" width="332" height="38" fill="#081878"/>
+  <text x="380" y="272" class="f-disp-b" font-size="26" letter-spacing="8" fill="#F5B700">ELECTRIC LLC</text>
+  <text x="364" y="312" class="f-mono" font-size="14" letter-spacing="2" fill="#64748B">936-689-9547  ·  EC-35939</text>
+
+</svg>

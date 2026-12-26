@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <polygon points="205.0,134.0 321.0,250.0 205.0,366.0 89.0,250.0" fill="none" stroke="#0B0F19" stroke-width="7"/>
+  <line x1="205" y1="152" x2="205" y2="348" stroke="#E2E8F0" stroke-width="3"/>
+  <polygon points="167.72,218.72 148.68,252.72 162.96,252.72 155.48,281.28 181.32,245.92 167.04,245.92" fill="none" stroke="#081878" stroke-width="5"/>
+  <polyline points="221,256 251,230 281,256" fill="none" stroke="#D97724" stroke-width="6"/>
+  <line x1="227" y1="276" x2="275" y2="276" stroke="#141923" stroke-width="5"/>
+  <text x="364" y="230" class="f-disp" font-size="82" letter-spacing="5" fill="#0B0F19">BRIGHTSIDE</text>
+  <line x1="364" y1="248" x2="530" y2="248" stroke="#4DD0E8" stroke-width="4"/>
+  <line x1="538" y1="248" x2="720" y2="248" stroke="#D97724" stroke-width="4"/>
+  <text x="364" y="284" class="f-disp-b" font-size="26" letter-spacing="5" fill="#081878">ELECTRIC <tspan fill="#64748B">·</tspan> <tspan fill="#141923">CONSTRUCTION</tspan></text>
+  <text x="364" y="318" class="f-mono" font-size="14" letter-spacing="2" fill="#64748B">SERVING COLDSPRING &amp; EAST TEXAS</text>
+
+</svg>

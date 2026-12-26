@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <polygon points="205,128 327,250 205,372 83,250" fill="#081878"/>
+  <polygon points="205,128 327,250 205,372" fill="#050E4D"/>
+  <polygon points="205.0,142.0 313.0,250.0 205.0,358.0 97.0,250.0" fill="none" stroke="#4DD0E8" stroke-width="4"/>
+  <line x1="83" y1="250" x2="327" y2="250" stroke="#F5B700" stroke-width="3" opacity="0.35"/>
+  
+  <polygon points="209.41,199.28 178.54,254.41 201.69,254.41 189.56,300.72 231.46,243.38 208.31,243.38" fill="#4DD0E8"/>
+  <polygon points="209.45,222.95 192.99,252.35 205.34,252.35 198.87,277.05 221.21,246.47 208.86,246.47" fill="#F5B700"/>
+
+
+  <text x="364" y="228" class="f-disp" font-size="82" letter-spacing="4" fill="#081878">BRIGHTSIDE</text>
+  <rect x="364" y="244" width="332" height="38" fill="#081878"/>
+  <text x="380" y="272" class="f-disp-b" font-size="26" letter-spacing="8" fill="#F5B700">ELECTRIC LLC</text>
+  <text x="364" y="312" class="f-mono" font-size="14" letter-spacing="2" fill="#64748B">936-689-9547  ·  EC-35939</text>
+
+</svg>
