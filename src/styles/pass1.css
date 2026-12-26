@@ -1,0 +1,622 @@
+/* Pass 1 geometry, critic fixes, and compositor-only motion. */
+
+.site[data-layout='voltage'] .layout-doors .bento-card,
+.site[data-layout='voltage'] .layout-doors .door-card,
+.site[data-layout='voltage'] .about-us,
+.site[data-layout='voltage'] .how-job,
+.site[data-layout='voltage'] .faq,
+.site[data-layout='voltage'] .trade-identity,
+.bento-card,
+.door-card,
+.about-us,
+.how-job,
+.faq,
+.trade-identity,
+.service-map,
+.estimate-form,
+.estimate-actions {
+  clip-path: none;
+  border-radius: 14px;
+}
+
+.site[data-layout='voltage'] .layout-doors .door-card--construction,
+.site[data-layout='voltage'] .layout-doors .trade-identity.door-card--construction {
+  box-shadow: inset 0 3px 0 #e879f9;
+}
+
+.site[data-layout='voltage'] .layout-doors .door-card--electric,
+.site[data-layout='voltage'] .layout-doors .trade-identity.door-card--electric {
+  box-shadow: inset 0 3px 0 #facc15;
+}
+
+.layout-doors .bento-card,
+.layout-doors .door-card,
+.about-us {
+  overflow: hidden;
+}
+
+.site .estimate-form,
+.site[data-trade='electric'] .estimate-form,
+.site[data-trade='construction'] .estimate-form,
+.site[data-layout='voltage'] .estimate-form {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.estimate h2,
+.layout-mock .estimate h2,
+#estimate-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+  line-height: 1.05;
+}
+
+.estimate__intro {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  border: 0;
+}
+
+.estimate-bubbles__label,
+.estimate-picked__label {
+  font-family: var(--body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.estimate-bubble {
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 13px;
+  line-height: 1.25;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bubble-row {
+  gap: 0.5rem;
+}
+
+.estimate-bubble.is-pop {
+  animation: bubble-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bubble-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.estimate-picked__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.estimate-picked__count {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-clear {
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.estimate-details-drawer,
+.service-areas__drawer,
+.faq__item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.estimate-details-drawer summary,
+.service-areas__drawer summary,
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.estimate-details-drawer .drawer-body,
+.faq__answer,
+.service-areas__groups {
+  padding: 0 0.9rem 0.95rem;
+}
+
+.drawer-body.is-opening,
+.faq__answer.is-opening,
+.service-areas__groups.is-opening {
+  animation: drawer-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.estimate-actions.is-confirmed,
+.btn.is-confirmed {
+  animation: confirm-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.btn:active,
+.estimate-bubble:active,
+.door-card .btn:active {
+  transform: scale(0.98);
+}
+
+.header-place {
+  display: none;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.site[data-view='both'] .header-place {
+  display: inline-flex;
+}
+
+.site[data-view='both'] .site-header {
+  grid-template-columns: 1fr auto;
+}
+
+.trade-identity {
+  display: grid;
+  grid-template-rows: none;
+  grid-row: auto;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  cursor: default;
+  align-content: center;
+}
+
+.trade-identity__logo {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+
+.trade-identity__logo img {
+  width: auto;
+  max-width: min(100%, 280px);
+  max-height: 72px;
+  height: auto;
+}
+
+.trade-identity h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+  line-height: 1.02;
+}
+
+.trade-identity__copy {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.trade-identity .door-card__credential,
+.trade-identity .contact-meta {
+  margin: 0;
+}
+
+.how-job,
+.faq {
+  display: grid;
+  gap: 1rem;
+}
+
+.how-job h2,
+.faq h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.how-job__steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-job__steps li {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.how-job__steps h3,
+.how-job__steps p,
+.faq__answer p {
+  margin: 0;
+}
+
+.how-job__steps p,
+.faq__answer p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.faq__list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.layout-doors--both .door-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layout-doors--both .door-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #fff8, transparent);
+  opacity: 0;
+  transform: translate3d(-12%, 0, 0);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layout-doors--both .door-card--electric::after {
+  background: linear-gradient(90deg, transparent, #facc15, transparent);
+}
+
+.layout-doors--both .door-card--construction::after {
+  background: linear-gradient(90deg, transparent, #e879f9, transparent);
+}
+
+.layout-doors--both .door-card:hover,
+.layout-doors--both .door-card:focus-within {
+  transform: translate3d(0, -4px, 0);
+}
+
+.layout-doors--both .door-card:hover::after,
+.layout-doors--both .door-card:focus-within::after {
+  opacity: 0.9;
+  transform: translate3d(12%, 0, 0);
+}
+
+.layout-doors--both .door-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  min-height: 104px;
+  padding: 0;
+}
+
+.layout-doors--both .door-card--electric .door-card__logo img {
+  width: auto;
+  height: 87.57px;
+  max-height: 87.57px;
+}
+
+.layout-doors--both .door-card--construction .door-card__logo img {
+  width: auto;
+  height: 90.09px;
+  max-height: 90.09px;
+}
+
+.layout-doors--both .door-card__services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.85rem;
+  color: #f3f4f6;
+}
+
+.layout-doors--both .door-card__services li {
+  color: #f3f4f6;
+}
+
+.layout-doors--both .door-card__services li::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: #facc15;
+  flex: 0 0 auto;
+}
+
+.layout-doors--both .door-card--construction .door-card__services li::before {
+  background: #e879f9;
+}
+
+.layout-doors--both .door-card__actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.layout-doors--both .door-card,
+.layout-doors--both .about-us,
+.site[data-view='both'] .about-us {
+  animation: land-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.layout-doors--both .door-card--electric {
+  animation-delay: 40ms;
+}
+
+.layout-doors--both .door-card--construction {
+  animation-delay: 120ms;
+}
+
+.site[data-view='both'] .about-us {
+  animation-delay: 200ms;
+}
+
+@keyframes land-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.about-us__photo {
+  min-height: 96px;
+}
+
+.site[data-view='both'] .about-us {
+  gap: 0.75rem;
+  padding-top: 1.35rem;
+  padding-bottom: 1.35rem;
+}
+
+.site[data-view='both'] .about-us__photo {
+  min-height: 84px;
+}
+
+.reveal,
+.how-job,
+.faq,
+.shop-band,
+.bento-card--estimate {
+  opacity: 0.001;
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal.is-in,
+.estimate.is-in,
+.how-job.is-in,
+.faq.is-in,
+.shop-band.is-in,
+.bento-card--estimate.is-in {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.site[data-view='both'] .about-us.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.map-pin__pill {
+  left: 14px;
+  top: -24px;
+  transform: none;
+}
+
+.service-areas__short {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.quote-split {
+  align-items: stretch;
+}
+
+.quote-split > .shop-band {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.quote-split > .shop-band .service-map {
+  flex: 1 1 auto;
+}
+
+.quote-split > .shop-band .service-map__leaflet {
+  height: 100%;
+  min-height: 360px;
+}
+
+@media (min-width: 768px) {
+  .trade-identity {
+    grid-template-columns: minmax(180px, 240px) 1fr;
+    align-items: center;
+  }
+
+  .how-job__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quote-split > .shop-band {
+    position: sticky;
+    top: calc(var(--header-h) + var(--safe-top) + 16px);
+    align-self: stretch;
+  }
+
+  .site[data-view='both'] .site-header {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .site[data-view='both'] .header-place {
+    justify-self: end;
+  }
+
+  .layout-doors--both .door-card {
+    display: grid;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --mobile-bar-h: 76px;
+  }
+
+  .layout-doors--both .door-card__logo {
+    height: 92px;
+    min-height: 92px;
+  }
+
+  .layout-doors--both .door-card--electric .door-card__logo img {
+    height: 77.84px;
+    max-height: 77.84px;
+  }
+
+  .layout-doors--both .door-card--construction .door-card__logo img {
+    height: 80.08px;
+    max-height: 80.08px;
+  }
+
+  .site-header__call {
+    display: none;
+  }
+
+  .mobile-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, var(--safe-bottom));
+    z-index: var(--z-bar);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 0.55rem;
+    padding: 0.55rem;
+    border-radius: 18px;
+    background: #080c14;
+    border: 1px solid var(--line);
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    pointer-events: none;
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-bar.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .site[data-view='both'] .mobile-bar {
+    display: none;
+  }
+
+  .site:not([data-view='both']) {
+    padding-bottom: calc(5.5rem + var(--safe-bottom));
+  }
+
+  .estimate h2,
+  #estimate-title {
+    padding-inline: 0.1rem;
+  }
+
+  .estimate-bubbles > .bubble-row .estimate-bubble,
+  .estimate-details-drawer .estimate-bubble {
+    flex: 1 1 calc(50% - 0.5rem);
+    max-width: calc(50% - 0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-doors--both .door-card,
+  .layout-doors--both .about-us,
+  .site[data-view='both'] .about-us,
+  .reveal,
+  .how-job,
+  .faq,
+  .shop-band,
+  .bento-card--estimate,
+  .estimate-bubble,
+  .drawer-body,
+  .faq__answer,
+  .service-areas__groups,
+  .estimate-actions,
+  .btn,
+  .mobile-bar {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .layout-doors--both .door-card,
+  .layout-doors--both .about-us,
+  .site[data-view='both'] .about-us,
+  .reveal,
+  .estimate,
+  .how-job,
+  .faq,
+  .shop-band,
+  .bento-card--estimate,
+  .reveal.is-in,
+  .estimate.is-in,
+  .how-job.is-in,
+  .faq.is-in,
+  .shop-band.is-in,
+  .bento-card--estimate.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .layout-doors--both .door-card:hover,
+  .layout-doors--both .door-card:focus-within,
+  .btn:active,
+  .estimate-bubble:active {
+    transform: none;
+  }
+}

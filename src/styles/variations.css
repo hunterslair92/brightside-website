@@ -1,0 +1,655 @@
+/* New layouts 2 through 6. Chamfered rules stay in layouts.css. */
+
+.site[data-layout='quotebar'],
+.site[data-layout='twodoors'],
+.site[data-layout='ledger'],
+.site[data-layout='quickestimate'] {
+  --bg: #08101c;
+  --card: #0c1728;
+  --gold: #e0b15a;
+  --steel: #7f9bb3;
+  background: #08101c;
+}
+
+.site[data-layout='quotebar'][data-trade='construction'],
+.site[data-layout='twodoors'][data-trade='construction'],
+.site[data-layout='ledger'][data-trade='construction'],
+.site[data-layout='quickestimate'][data-trade='construction'] {
+  --bg: #121110;
+  --card: #1b1917;
+  --gold: #d7a15a;
+  --steel: #8aa4b8;
+  background: #121110;
+}
+
+.site[data-layout='dispatch'] {
+  --bg: #05080f;
+  --card: #0b1220;
+  --gold: #e0b15a;
+  background: #05080f;
+}
+
+.site[data-layout='dispatch'][data-trade='construction'] {
+  --bg: #0b0a09;
+  --card: #161412;
+  background: #0b0a09;
+}
+
+.site[data-layout='quotebar'] .site-layer--electric,
+.site[data-layout='twodoors'] .site-layer--electric,
+.site[data-layout='ledger'] .site-layer--electric,
+.site[data-layout='quickestimate'] .site-layer--electric {
+  background: #08101c;
+}
+
+.site[data-layout='quotebar'] .site-layer--construction,
+.site[data-layout='twodoors'] .site-layer--construction,
+.site[data-layout='ledger'] .site-layer--construction,
+.site[data-layout='quickestimate'] .site-layer--construction {
+  background: #121110;
+}
+
+.site[data-layout='dispatch'] .site-layer--electric { background: #05080f; }
+.site[data-layout='dispatch'] .site-layer--construction { background: #0b0a09; }
+
+.site[data-layout='quotebar'][data-trade='electric'] .site-header,
+.site[data-layout='twodoors'][data-trade='electric'] .site-header,
+.site[data-layout='ledger'][data-trade='electric'] .site-header,
+.site[data-layout='quickestimate'][data-trade='electric'] .site-header {
+  background: #08101c;
+}
+
+.site[data-layout='quotebar'][data-trade='construction'] .site-header,
+.site[data-layout='twodoors'][data-trade='construction'] .site-header,
+.site[data-layout='ledger'][data-trade='construction'] .site-header,
+.site[data-layout='quickestimate'][data-trade='construction'] .site-header {
+  background: #121110;
+}
+
+.site[data-layout='dispatch'][data-trade='electric'] .site-header { background: #05080f; }
+.site[data-layout='dispatch'][data-trade='construction'] .site-header { background: #0b0a09; }
+
+.site[data-layout='quotebar'] .site-grid,
+.site[data-layout='twodoors'] .site-grid,
+.site[data-layout='dispatch'] .site-grid,
+.site[data-layout='ledger'] .site-grid,
+.site[data-layout='quickestimate'] .site-grid {
+  display: none;
+}
+
+.layout-quote .bento-card,
+.layout-doors .bento-card,
+.layout-dispatch .bento-card,
+.layout-ledger .bento-card,
+.layout-quick .bento-card,
+.layout-doors .door-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+.site[data-trade='electric'] .layout-quote .bento-card,
+.site[data-trade='electric'] .layout-doors .door-card--electric,
+.site[data-trade='electric'] .layout-dispatch .bento-card,
+.site[data-trade='electric'] .layout-ledger .bento-card,
+.site[data-trade='electric'] .layout-quick .bento-card {
+  box-shadow: inset 0 3px 0 var(--gold);
+}
+
+.quote-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.quote-utility__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.45rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quote-hero,
+.dispatch-hero,
+.ledger-hero__copy,
+.quick-hero {
+  display: grid;
+  gap: 1rem;
+}
+
+.quote-hero h1,
+.dispatch-hero h1,
+.ledger-hero h1,
+.quick-hero h1,
+.door-card h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 0.98;
+}
+
+.quote-hero__line,
+.ledger-hero__copy p,
+.quick-hero p,
+.dispatch-tag {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.quote-hero__actions,
+.dispatch-hero__actions,
+.ledger-hero__actions,
+.door-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.quote-hero .logo-crop,
+.ledger-hero .logo-crop,
+.quick-hero .logo-crop,
+.door-card .logo-crop {
+  width: min(100%, 420px);
+}
+
+.quote-proof,
+.dispatch-promises,
+.ledger-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dispatch-promises,
+.ledger-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quote-proof li,
+.dispatch-promises li,
+.ledger-steps li {
+  min-height: 72px;
+  display: grid;
+  align-items: center;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+}
+
+.quote-split,
+.ledger-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.ledger-hero__copy {
+  align-content: start;
+}
+
+.ledger-hero__map .service-map,
+.ledger-hero__map .service-map__leaflet {
+  min-height: 420px;
+}
+
+.door-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+}
+
+.door-card {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.75rem;
+  cursor: pointer;
+}
+
+.door-card__logo {
+  display: grid;
+  align-items: center;
+  min-height: 132px;
+}
+
+.door-card__logo .logo-crop {
+  width: 100%;
+}
+
+.door-card__heading,
+.door-card__meta {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.door-card__heading h2,
+.door-card__heading p,
+.door-card__credential,
+.door-card__meta .contact-meta {
+  margin: 0;
+}
+
+.door-card__heading p,
+.door-card__credential,
+.door-card__meta .contact-meta {
+  color: var(--muted);
+}
+
+.door-card__heading h2 {
+  display: grid;
+  min-height: 2.05em;
+}
+
+.layout-doors--both .door-card__heading h2.visually-hidden {
+  display: block;
+  min-height: 0;
+}
+
+.layout-doors--both .door-card__logo {
+  justify-items: center;
+  align-items: center;
+  min-height: 0;
+  padding-block: 0.2rem 0.35rem;
+}
+
+.layout-doors--both .door-card__logo .logo-crop {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.layout-doors--both .door-card__logo img {
+  width: auto;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+/* Match full ink height: construction 1452x382, electric 1203x444, equal 48px pad. */
+.layout-doors--both .door-card--construction .door-card__logo img {
+  width: 100%;
+}
+
+.layout-doors--both .door-card--electric .door-card__logo img {
+  width: 72.1969%;
+}
+
+.door-card__logo img,
+.site-brand img,
+.logo-crop--final img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.door-card__logo img {
+  max-height: 118px;
+}
+
+.logo-crop--final.logo-crop--footer img {
+  width: 100%;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: min(100%, 22rem);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.both-reset {
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.both-reset[hidden] {
+  display: none;
+}
+
+.site[data-view='both'] .trade-switch__thumb {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.site[data-view='both'] .trade-switch button,
+.site[data-view='both'] .trade-switch button[aria-checked='true'] {
+  color: var(--ink);
+  background: transparent;
+}
+
+.site[data-view='both'] .site-header__call,
+.site[data-view='both'] .mobile-bar {
+  display: none;
+}
+
+.layout-doors--single .trade-hero {
+  display: grid;
+  gap: 1.15rem;
+  cursor: default;
+}
+
+.trade-hero h1 {
+  display: grid;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 0.95;
+}
+
+.trade-hero__copy {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.trade-hero .door-card__logo img {
+  max-height: 132px;
+}
+
+@media (min-width: 768px) {
+  .layout-doors--single .trade-hero {
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    align-items: center;
+    gap: 1.75rem;
+  }
+}
+
+.site-brand img {
+  max-height: 46px;
+}
+
+.door-card__credential {
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+
+.door-card__meta .contact-meta {
+  align-items: center;
+}
+
+.door-card ul,
+.door-card__services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+}
+
+.door-card__services li {
+  display: flex;
+  align-items: center;
+  min-height: 1.7rem;
+  line-height: 1.35;
+}
+
+.door-card__actions {
+  align-self: end;
+}
+
+@media (min-width: 768px) {
+  .door-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto auto;
+    column-gap: 1.35rem;
+    row-gap: 1rem;
+  }
+
+  .door-card {
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+    gap: 0;
+    align-content: stretch;
+  }
+}
+
+.door-card--electric {
+  background: #0c1728;
+  border-color: rgba(77, 208, 232, 0.35);
+}
+
+.door-card--construction {
+  background: #1b1917;
+  border-color: rgba(217, 119, 36, 0.4);
+}
+
+.door-card.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.door-card--electric .btn--solid {
+  background: #4dd0e8;
+  color: #041018;
+}
+
+.door-card--construction .btn--solid {
+  background: #d97724;
+  color: #1a120c;
+}
+
+.dispatch-tag {
+  color: var(--gold);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.layout-dispatch .bento-card,
+.layout-dispatch .dispatch-promises li {
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.ledger-hero__map {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.site[data-layout='ledger'] .service-grid.service-grid--ledger,
+.site[data-layout='ledger'][data-trade='electric'] .service-grid.service-grid--ledger {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site:not([data-layout='chamfered']) .service-area .service-areas {
+  padding: 0 1.75rem 1.75rem;
+}
+
+.layout-ledger #service-area.service-area {
+  padding: 1.75rem;
+}
+
+.layout-ledger #service-area .service-areas {
+  margin-top: 0;
+  padding: 0;
+}
+
+.quick-hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr;
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.quick-trade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.quick-trade button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.quick-trade button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.layout-quick .services.bento-card,
+.layout-quick .estimate {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.quick-call {
+  justify-self: start;
+}
+
+.quick-faq {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quick-faq details {
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.quick-faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.quick-faq details p {
+  margin: 0;
+  padding: 0 1rem 1.1rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.service-grid--bevel .service-tile {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.site[data-layout='quotebar'] .service-tile,
+.site[data-layout='twodoors'] .service-tile,
+.site[data-layout='dispatch'] .service-tile,
+.site[data-layout='ledger'] .service-tile,
+.site[data-layout='quickestimate'] .service-tile,
+.site[data-layout='quotebar'] .estimate-form,
+.site[data-layout='twodoors'] .estimate-form,
+.site[data-layout='dispatch'] .estimate-form,
+.site[data-layout='ledger'] .estimate-form,
+.site[data-layout='quickestimate'] .estimate-form {
+  background: var(--card);
+}
+
+@media (max-width: 767px) {
+  .quote-utility,
+  .quote-hero__actions,
+  .dispatch-hero__actions,
+  .ledger-hero__actions,
+  .door-card__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .quote-proof,
+  .dispatch-promises,
+  .ledger-steps,
+  .quote-split,
+  .ledger-hero,
+  .door-grid,
+  .quick-hero__top,
+  .site[data-layout='ledger'] .service-grid.service-grid--ledger,
+  .site[data-layout='ledger'][data-trade='electric'] .service-grid.service-grid--ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .site:not([data-layout='chamfered']) .service-area .service-areas {
+    padding: 0 1.35rem 1.35rem;
+  }
+
+  .layout-ledger #service-area.service-area {
+    padding: 1.35rem;
+  }
+
+  .door-card {
+    padding: 1.35rem;
+    grid-template-rows: none;
+    grid-row: auto;
+    gap: 1rem;
+  }
+
+  .door-card__logo {
+    min-height: 104px;
+  }
+
+  .door-card__logo img {
+    max-height: 96px;
+  }
+
+  .layout-doors--both .door-card__logo {
+    min-height: 0;
+    padding-block: 0.15rem 0.25rem;
+  }
+
+  .layout-doors--both .door-card__logo img {
+    max-height: none;
+  }
+
+  .layout-doors--both .door-card--construction .door-card__logo img {
+    width: 100%;
+  }
+
+  .layout-doors--both .door-card--electric .door-card__logo img {
+    width: 72.1969%;
+  }
+
+  .site-brand {
+    max-width: 100%;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-brand img {
+    max-height: 40px;
+  }
+}

@@ -1,0 +1,221 @@
+/* Pass 3: Round 3 nits, motion, and estimate-bar behavior. */
+
+.license,
+.insured-flag {
+  white-space: nowrap;
+}
+
+.scroll-progress {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site.has-scroll-progress .scroll-progress {
+  display: block;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.trade-switch__thumb {
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site[data-trade='electric'] .trade-switch__thumb {
+  background: color-mix(in srgb, #facc15 16%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.7);
+}
+
+.site[data-trade='construction'] .trade-switch__thumb {
+  background: color-mix(in srgb, #e879f9 16%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(232, 121, 249, 0.7);
+}
+
+.site:not([data-view='both']) .trade-switch button[aria-checked='true'] {
+  color: var(--accent);
+}
+
+.site[data-view='both'] .trade-switch__thumb {
+  opacity: 0;
+  visibility: visible;
+}
+
+.faq__item summary[aria-expanded='true'] .faq__icon {
+  transform: rotate(225deg);
+}
+
+.faq__item summary[aria-expanded='false'] .faq__icon {
+  transform: rotate(45deg);
+}
+
+.estimate-chip {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.estimate-chip.is-entering {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.estimate-picked__count {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-pin.is-home {
+  overflow: visible;
+}
+
+.map-pin__pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid var(--pin, #facc15);
+  opacity: 0.7;
+  transform: scale(1);
+  animation: pin-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.map-pin__dot {
+  position: relative;
+  z-index: 1;
+}
+
+.map-pin__pill {
+  z-index: 1;
+}
+
+@keyframes pin-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.layout-doors--both .door-card {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layout-doors--both .door-card:hover,
+.layout-doors--both .door-card:focus-within {
+  transform: translate3d(0, -3px, 0);
+}
+
+.layout-doors--both .door-card--electric:hover,
+.layout-doors--both .door-card--electric:focus-within {
+  border-color: rgba(250, 204, 21, 0.72);
+}
+
+.layout-doors--both .door-card--construction:hover,
+.layout-doors--both .door-card--construction:focus-within {
+  border-color: rgba(232, 121, 249, 0.72);
+}
+
+.btn:active,
+.estimate-bubble:active,
+.estimate-chip:active,
+.door-card .btn:active {
+  transform: scale(0.985);
+}
+
+.site.is-rising .trade-identity,
+.site.is-rising .bento-card--estimate,
+.site.is-rising .shop-band {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site.is-rising .bento-card--estimate {
+  animation-delay: 70ms;
+}
+
+.site.is-rising .shop-band {
+  animation-delay: 120ms;
+}
+
+@media (min-width: 768px) {
+  .trade-identity {
+    grid-template-columns: minmax(150px, 190px) minmax(0, 1.45fr) minmax(168px, 0.58fr);
+  }
+
+  .trade-identity h1 {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-bar {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-bar.is-visible {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estimate-chip,
+  .layout-doors--both .door-card,
+  .mobile-bar,
+  .map-pin__pulse,
+  .trade-switch__thumb,
+  .faq__icon,
+  .site.is-rising .trade-identity,
+  .site.is-rising .bento-card--estimate,
+  .site.is-rising .shop-band {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .map-pin__pulse {
+    display: none;
+  }
+
+  .layout-doors--both .door-card:hover,
+  .layout-doors--both .door-card:focus-within,
+  .btn:active,
+  .estimate-bubble:active,
+  .estimate-chip:active {
+    transform: none;
+  }
+}

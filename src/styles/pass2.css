@@ -1,0 +1,263 @@
+/* Pass 2: Round 2 blockers and polish. */
+
+.license {
+  white-space: nowrap;
+}
+
+.header-place-inline {
+  display: none;
+  color: #c5cdd6;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.site-header__lead {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  min-width: 0;
+}
+
+.site-header__lead .site-brand {
+  min-width: 0;
+}
+
+.contact-meta {
+  row-gap: 6px;
+  column-gap: 0.85rem;
+}
+
+.brand-footer__links {
+  justify-content: center;
+}
+
+.brand-footer__both {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.site[data-layout='voltage'][data-view='both'] .layout-doors .door-card__heading p {
+  color: #f4f4f6;
+  font-weight: 500;
+}
+
+.site[data-layout='voltage'][data-trade='construction'] {
+  --muted: #fce7ff;
+}
+
+.site .bento-card--estimate .estimate-form,
+.site[data-trade='electric'] .bento-card--estimate .estimate-form,
+.site[data-trade='construction'] .bento-card--estimate .estimate-form,
+.site[data-layout='voltage'] .bento-card--estimate .estimate-form,
+.site[data-layout='voltage'] .layout-doors .bento-card--estimate .estimate-form {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.estimate-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 0.85rem;
+}
+
+.estimate-picked[hidden] {
+  display: none;
+}
+
+.estimate-picked__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.estimate-chip {
+  min-height: 40px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.how-job {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem 0 0.25rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::marker {
+  content: '';
+}
+
+.faq__icon {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq__item[open] .faq__icon {
+  transform: rotate(225deg);
+}
+
+.trade-identity__trust {
+  display: none;
+}
+
+.map-pin__pill {
+  left: 18px;
+  top: -32px;
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .site-header,
+  .site[data-view='both'] .site-header,
+  .site[data-layout='voltage'] .site-header {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .site-header .trade-switch,
+  .site[data-view='both'] .site-header .trade-switch {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .site-header__lead {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .header-place,
+  .site-header__call {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .site-header__call {
+    display: inline-flex;
+  }
+
+  .site[data-view='both'] .header-place {
+    display: inline-flex;
+  }
+
+  .trade-identity {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(180px, 0.72fr);
+    align-items: center;
+  }
+
+  .trade-identity__trust {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: end;
+    text-align: right;
+    color: var(--muted);
+  }
+
+  .trade-identity__trust p {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .trade-identity__trust p:first-child {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 767px) {
+  .site[data-view='both'] .header-place {
+    display: none;
+  }
+
+  .site[data-view='both'] .header-place-inline {
+    display: inline;
+  }
+
+  .site[data-view='both'] #main {
+    padding-top: 20px;
+  }
+
+  .site:not([data-view='both']) {
+    padding-bottom: calc(6.25rem + var(--safe-bottom));
+  }
+
+  .estimate .field,
+  .estimate-submit-row,
+  .estimate-picked {
+    scroll-margin-bottom: calc(var(--mobile-bar-h) + 20px);
+  }
+
+  .estimate-submit-row {
+    margin-top: 4.5rem;
+  }
+
+  .bento-card--estimate {
+    padding-bottom: calc(1.35rem + var(--mobile-bar-h));
+  }
+}
+
+@media (max-width: 639px) {
+  .contact-meta {
+    flex-wrap: nowrap;
+    column-gap: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .contact-meta a {
+    min-width: 0;
+  }
+
+  .layout-doors--both .door-card__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    justify-items: stretch;
+  }
+
+  .layout-doors--both .door-card__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon {
+    transition: none;
+  }
+}

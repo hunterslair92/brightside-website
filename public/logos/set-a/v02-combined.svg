@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <polygon points="187.0,138.0 223.0,138.0 317.0,232.0 317.0,268.0 223.0,362.0 187.0,362.0 93.0,268.0 93.0,232.0" fill="#0B0F19"/>
+  <clipPath id="v02clip"><polygon points="190.0,151.0 220.0,151.0 304.0,235.0 304.0,265.0 220.0,349.0 190.0,349.0 106.0,265.0 106.0,235.0"/></clipPath>
+  <g clip-path="url(#v02clip)">
+    <rect x="75" y="120" width="130" height="260" fill="#081878"/>
+    <rect x="205" y="120" width="130" height="260" fill="#141923"/>
+  </g>
+  <polygon points="190.0,151.0 220.0,151.0 304.0,235.0 304.0,265.0 220.0,349.0 190.0,349.0 106.0,265.0 106.0,235.0" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <line x1="205" y1="150" x2="205" y2="350" stroke="#E2E8F0" stroke-width="2.5"/>
+  
+  <polygon points="169.58,220.28 151.50,252.58 165.06,252.58 157.96,279.72 182.50,246.12 168.94,246.12" fill="#F5B700"/>
+  
+      <polygon points="246.8,232.1 269.5,250.9 263.1,250.9 246.8,238.1 230.5,250.9 224.1,250.9" fill="#D97724"/>
+      <rect x="232.0" y="253.9" width="6.4" height="14.8" fill="#FFFFFF"/>
+      <rect x="255.2" y="253.9" width="6.4" height="14.8" fill="#FFFFFF"/>
+      <rect x="241.4" y="253.9" width="10.9" height="5.4" fill="#4A7CF0"/>
+      <rect x="227.0" y="268.7" width="39.5" height="3.5" fill="#D97724"/>
+    
+
+
+  <text x="364" y="228" class="f-disp" font-size="82" letter-spacing="4" fill="#0B0F19">BRIGHTSIDE</text>
+  <rect x="364" y="244" width="166" height="38" fill="#081878"/>
+  <text x="447" y="271" text-anchor="middle" class="f-disp-b" font-size="22" letter-spacing="5" fill="#4DD0E8">ELECTRIC</text>
+  <rect x="536" y="244" width="194" height="38" fill="#141923"/>
+  <text x="633" y="271" text-anchor="middle" class="f-disp-b" font-size="22" letter-spacing="3" fill="#D97724">CONSTRUCTION</text>
+  <text x="364" y="312" class="f-mono" font-size="14" letter-spacing="2" fill="#64748B">SERVING COLDSPRING &amp; EAST TEXAS</text>
+
+</svg>

@@ -1,0 +1,451 @@
+/* Pass 5: finished About us, estimate density, map chrome, contrast, and header fit. */
+
+/* ---------- About us ----------
+   The owner photo sits beside the shared About Brightside copy from 768px up. */
+
+.about-us {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.about-us__copy {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.about-us h2,
+.about-us__note,
+.about-us__tagline {
+  margin: 0;
+}
+
+.about-us__note {
+  line-height: 1.6;
+}
+
+.about-us__tagline {
+  margin-top: 0.35rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: #7FE3EC;
+}
+
+.site:not([data-view='both']) #about.about-us,
+.site:not([data-view='both']) #about.about-us h2,
+.site:not([data-view='both']) #about .about-us__note,
+.site:not([data-view='both']) #about .about-us__tagline {
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  #about.about-us {
+    width: min(820px, calc(100% - 2 * var(--page-pad)));
+  }
+}
+
+.about-us__photo {
+  display: none;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.site #about.about-us--has-photo .about-us__photo {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(127, 227, 236, 0.45);
+  border-radius: 12px;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+
+.site #about.about-us--has-photo .about-us__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  #about.about-us--has-photo {
+    width: min(1100px, calc(100% - 2 * var(--page-pad)));
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .site #about.about-us--has-photo .about-us__photo {
+    width: 340px;
+    max-width: 340px;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  #about.about-us--has-photo {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Landing doors ---------- */
+
+.layout-doors--both .door-card__page {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.layout-doors--both .door-card__services li {
+  white-space: nowrap;
+}
+
+/* ---------- Header brand ---------- */
+
+.site-brand__short {
+  display: none;
+}
+
+/* ---------- Estimate drawer, chips, and compact actions ---------- */
+
+.estimate-details-drawer summary {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.estimate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-right: 0.7rem;
+}
+
+.estimate-chip__x {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  opacity: 0.86;
+}
+
+/* ---------- Form contrast ---------- */
+
+.estimate-form .field input,
+.estimate-form .field textarea,
+.area-filter input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.estimate-form .field input:focus-visible,
+.estimate-form .field textarea:focus-visible,
+.area-filter input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+/* ---------- Hero contact ---------- */
+
+.contact-rows {
+  gap: 0.1rem;
+}
+
+.contact-rows__primary,
+.contact-rows__email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.35rem;
+}
+
+.contact-rows__sep {
+  margin: 0 0.15rem;
+  color: var(--muted);
+}
+
+.trade-identity .contact-rows p > a {
+  min-height: 32px;
+}
+
+.copy__button {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.copy__button::after {
+  inset: -10px;
+}
+
+.copy__button:hover,
+.copy__button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.copy__button .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* ---------- Map chrome ---------- */
+
+.leaflet-container .leaflet-control-zoom.leaflet-bar,
+.leaflet-container.leaflet-touch .leaflet-control-zoom.leaflet-bar {
+  display: grid;
+  gap: 6px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.leaflet-container .leaflet-control-zoom a,
+.leaflet-container .leaflet-control-zoom a:hover,
+.leaflet-container.leaflet-touch .leaflet-control-zoom a,
+.leaflet-container.leaflet-touch .leaflet-control-zoom a:hover,
+.leaflet-container .leaflet-bar a,
+.leaflet-container .leaflet-bar a:hover,
+.leaflet-container.leaflet-touch .leaflet-bar a,
+.leaflet-container.leaflet-touch .leaflet-bar a:hover {
+  width: 44px;
+  height: 44px;
+  line-height: 42px;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  background: rgba(11, 18, 32, 0.88) !important;
+  color: var(--ink) !important;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.site[data-trade='construction'] .leaflet-container .leaflet-control-zoom a,
+.site[data-trade='construction'] .leaflet-container .leaflet-control-zoom a:hover,
+.site[data-trade='construction'] .leaflet-container.leaflet-touch .leaflet-control-zoom a,
+.site[data-trade='construction'] .leaflet-container .leaflet-bar a,
+.site[data-trade='construction'] .leaflet-container.leaflet-touch .leaflet-bar a {
+  background: rgba(26, 22, 18, 0.9) !important;
+}
+
+.leaflet-container .leaflet-bottom.leaflet-right {
+  max-width: calc(100% - 12px);
+}
+
+.leaflet-container .leaflet-control-attribution,
+.site[data-trade='construction'] .leaflet-container .leaflet-control-attribution,
+.site[data-layout='voltage'] .leaflet-container .leaflet-control-attribution {
+  max-width: 100%;
+  padding: 2px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(8, 12, 20, 0.82) !important;
+  color: #9aa3ad !important;
+  font-size: 10px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.leaflet-container .leaflet-control-attribution a,
+.site[data-trade='construction'] .leaflet-container .leaflet-control-attribution a,
+.site[data-layout='voltage'] .leaflet-container .leaflet-control-attribution a {
+  min-height: 0;
+  color: #9aa3ad !important;
+  text-decoration: none;
+}
+
+/* ---------- Desktop map card ----------
+   Sticky fails when a parent is a scroll container. Keep sideways clipping, and leave the page as the scroller. */
+
+.site {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.slide-stage {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.slide-stage.is-sliding {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .quote-split {
+    align-items: start;
+  }
+
+  .quote-split > .shop-band {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .quote-split > .shop-band .service-map,
+  .quote-split > .shop-band .service-map__leaflet,
+  .layout-mock .quote-split .service-map,
+  .layout-mock .quote-split .service-map__leaflet {
+    flex: 0 0 auto;
+    height: 470px;
+    min-height: 470px;
+    max-height: 480px;
+  }
+}
+
+/* ---------- Always-visible sections ----------
+   Core page sections stay fully painted on load, anchor jumps, and scroll. */
+
+.reveal,
+.how-job,
+.faq,
+.shop-band,
+.bento-card--estimate,
+.about-us,
+.estimate,
+.services,
+.companies,
+.layout-doors--both .door-card,
+.site.is-rising .trade-identity,
+.site.is-rising .bento-card--estimate,
+.site.is-rising .shop-band {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* ---------- Trade header ----------
+   Trade pages keep the switcher and Call control in one slim row. */
+
+.site:not([data-view='both']) .site-header__lead {
+  display: none;
+}
+
+.site:not([data-view='both']) .site-header {
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.site:not([data-view='both']) .site-header .trade-switch {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.site:not([data-view='both']) .site-header__call {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.contact-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn--contact,
+.site-header__call {
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.btn--contact {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .site:not([data-view='both']) .site-header {
+    grid-template-columns: 1fr;
+    padding-top: calc(0.65rem + var(--safe-top));
+    padding-bottom: 0.65rem;
+  }
+
+  .site:not([data-view='both']) .site-header .trade-switch {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- Tablet header ---------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site:not([data-view='both']) .site-header {
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 18px;
+  }
+
+  .site:not([data-view='both']) .trade-switch {
+    justify-self: center;
+    min-width: 0;
+    width: min(236px, 100%);
+  }
+
+  .site:not([data-view='both']) .trade-switch button {
+    padding: 0 0.7rem;
+    font-size: 0.98rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .site:not([data-view='both']) .site-brand__full {
+    display: none;
+  }
+
+  .site:not([data-view='both']) .site-brand__short {
+    display: inline;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 767px) {
+  .site:not([data-view='both']) .site-footer {
+    padding-bottom: calc(2rem + var(--mobile-bar-h) + var(--safe-bottom));
+  }
+
+  .service-areas__drawer summary {
+    white-space: nowrap;
+  }
+
+  .mobile-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, var(--safe-bottom));
+    z-index: var(--z-bar);
+    display: grid;
+    visibility: visible;
+  }
+
+  .mobile-bar.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 399px) {
+  .estimate-submit-row .btn:not([type='submit']),
+  .estimate-done__urgent .btn {
+    padding-inline: 0.85rem;
+  }
+}

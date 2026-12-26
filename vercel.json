@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/electric", "destination": "/electric.html" },
+    { "source": "/construction", "destination": "/construction.html" }
+  ]
+}

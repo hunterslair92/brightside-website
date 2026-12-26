@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+  <defs>
+    <style>
+      .f-disp { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 800; }
+      .f-disp-b { font-family: 'Barlow Condensed', 'Oswald', sans-serif; font-weight: 700; }
+      .f-body { font-family: 'Barlow', 'Inter', sans-serif; font-weight: 600; }
+      .f-mono { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#FFFFFF" />
+
+  <rect x="44" y="138" width="712" height="224" rx="10" fill="#0B0F19"/>
+  <rect x="44" y="138" width="356" height="10" fill="#4DD0E8"/>
+  <rect x="400" y="138" width="356" height="10" fill="#D97724"/>
+  <rect x="44" y="352" width="356" height="10" fill="#F5B700"/>
+  <rect x="400" y="352" width="356" height="10" fill="#4A7CF0"/>
+  <polygon points="156,168 156,332 74,250" fill="#081878"/>
+  <polygon points="156,168 238,250 156,332" fill="#222B3B"/>
+  <polygon points="156.0,168.0 238.0,250.0 156.0,332.0 74.0,250.0" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <polygon points="130.08,226.08 115.52,252.08 126.44,252.08 120.72,273.92 140.48,246.88 129.56,246.88" fill="#F5B700"/>
+  
+      <polygon points="186.0,236.0 204.4,251.2 199.2,251.2 186.0,240.8 172.8,251.2 167.6,251.2" fill="#D97724"/>
+      <rect x="174.0" y="253.6" width="5.2" height="12.0" fill="#FFFFFF"/>
+      <rect x="192.8" y="253.6" width="5.2" height="12.0" fill="#FFFFFF"/>
+      <rect x="181.6" y="253.6" width="8.8" height="4.4" fill="#4A7CF0"/>
+      <rect x="170.0" y="265.6" width="32.0" height="2.8" fill="#D97724"/>
+    
+  <text x="272" y="242" class="f-disp" font-size="88" letter-spacing="5" fill="#FFFFFF">BRIGHTSIDE</text>
+  <rect x="272" y="256" width="218" height="4" fill="#4DD0E8"/>
+  <rect x="498" y="256" width="220" height="4" fill="#D97724"/>
+  <text x="272" y="296" class="f-disp-b" font-size="27" letter-spacing="4" fill="#4DD0E8">ELECTRIC</text>
+  <text x="415" y="296" text-anchor="middle" class="f-disp-b" font-size="27" fill="#64748B">+</text>
+  <text x="442" y="296" class="f-disp-b" font-size="27" letter-spacing="4" fill="#D97724">CONSTRUCTION</text>
+  <text x="400" y="396" text-anchor="middle" class="f-mono" font-size="14" letter-spacing="3" fill="#64748B">COLDSPRING, TX  ·  936-689-9547 / 936-648-0576</text>
+
+</svg>
