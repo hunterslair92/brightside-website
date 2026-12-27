@@ -11,6 +11,7 @@ import './styles/pass4.css';
 import './styles/pass5.css';
 import './styles/landing-v2.css';
 import './styles/electric-map.css';
+import './styles/reviews.css';
 import { mountSite } from './site.js';
 import { scrollToId } from './scroll.js';
 

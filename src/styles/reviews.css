@@ -1,0 +1,180 @@
+/* ---------- Customer reviews (curated Google reviews, trade pages only) ---------- */
+
+.reviews {
+  display: grid;
+  gap: 1.35rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+
+.reviews h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.reviews__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.reviews__rating strong {
+  font-weight: 700;
+}
+
+.reviews__sep {
+  color: var(--muted);
+}
+
+.reviews__count {
+  color: var(--ink);
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+}
+
+.review-star {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: var(--accent);
+}
+
+.reviews__star {
+  display: inline-flex;
+  align-self: center;
+}
+
+.reviews__summary .review-star {
+  width: 20px;
+  height: 20px;
+}
+
+/* Leave-a-review CTA: themed outline pill so it stays below the solid estimate button. */
+.reviews__buttons .btn--outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+  transition:
+    background-color var(--feedback, 160ms) var(--ease, ease),
+    border-color var(--feedback, 160ms) var(--ease, ease);
+}
+
+@media (hover: hover) {
+  .reviews__buttons .btn--outline:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .reviews__buttons .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.375rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.review-card__quote {
+  margin: 0;
+}
+
+.review-card__quote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.review-card__by {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.review-card__author {
+  color: var(--ink);
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.review-card__source {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.reviews__actions {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.reviews__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.reviews__buttons .btn {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .review-card {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reviews__buttons {
+    display: grid;
+    width: 100%;
+  }
+
+  .reviews__buttons .btn {
+    width: 100%;
+  }
+}

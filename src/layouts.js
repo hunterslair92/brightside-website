@@ -4,7 +4,7 @@ import { ownerPhoto } from './data/media.ts';
 import { estimateMarkup } from './estimate.js';
 import { FAQ } from './faq.js';
 import { escapeHtml } from './html.js';
-import { GoogleReviewsLink, RealWorkGallery } from './media-sections.js';
+import { GoogleReviewsLink, GoogleReviewsSection, RealWorkGallery } from './media-sections.js';
 import { serviceAreaIndexMarkup } from './service-areas.js';
 import { serviceMapMarkup } from './service-map.js';
 
@@ -105,7 +105,7 @@ export function aboutUsMarkup() {
   const photo = ownerPhoto
     ? `
       <div class="about-us__photo">
-        <img src="${escapeHtml(ownerPhoto.src)}" alt="${escapeHtml(ownerPhoto.alt)}" width="800" height="1000" loading="lazy" decoding="async" />
+        <img src="${escapeHtml(ownerPhoto.src)}" alt="${escapeHtml(ownerPhoto.alt)}" width="800" height="1000" loading="eager" decoding="async" />
       </div>
     `
     : '';
@@ -253,6 +253,7 @@ function singleTradeMarkup(trade) {
         ${mapCard(trade)}
       </div>
       ${RealWorkGallery(trade.id)}
+      ${GoogleReviewsSection(trade.id)}
       ${howJobMarkup(trade)}
       ${faqMarkup(trade)}
     </div>

@@ -1,6 +1,7 @@
 import { CONSTRUCTION, ELECTRIC } from '../src/data.js';
 import { FAQ } from '../src/faq.js';
 import { SITE_ORIGIN } from '../src/meta.js';
+import { googleReviews } from '../src/data/reviews.ts';
 import { CONSTRUCTION_GROUPS, ELECTRIC_GROUPS, placesFrom } from '../src/service-areas.js';
 
 const ADDRESS = {
@@ -28,8 +29,20 @@ function company(trade, extra) {
   };
 }
 
+function aggregateRating(tradeId) {
+  const data = googleReviews[tradeId];
+  return {
+    '@type': 'AggregateRating',
+    ratingValue: data.rating,
+    reviewCount: data.count,
+    bestRating: 5,
+    worstRating: 1,
+  };
+}
+
 const electric = company(ELECTRIC, {
   '@type': 'Electrician',
+  aggregateRating: aggregateRating('electric'),
   description: 'Residential and commercial electrical contractor in Coldspring, Texas. New construction, remodeling, service calls, and free estimates. Licensed and insured. Texas Electrical Contractor EC-35939.',
   areaServed: [
     {
@@ -49,6 +62,7 @@ const electric = company(ELECTRIC, {
 
 const construction = company(CONSTRUCTION, {
   '@type': 'GeneralContractor',
+  aggregateRating: aggregateRating('construction'),
   description: 'General contractor in Coldspring, Texas. New construction, remodels, residential, commercial, electrical, HVAC, plumbing, landscaping, concrete, painting, septic, and roofing.',
   areaServed: [
     ...CONSTRUCTION_GROUPS.flatMap((group) => group.counties).map((name) => ({ '@type': 'AdministrativeArea', name: `${name} County, TX` })),
