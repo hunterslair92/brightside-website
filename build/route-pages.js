@@ -5,8 +5,8 @@ import { structuredData } from './structured-data.js';
 
 const NOSCRIPT = {
   both: `Brightside Electric LLC and Brightside Construction LLC, Coldspring, TX 77331. Electric: ${ELECTRIC.phoneDisplay}. Construction: ${CONSTRUCTION.phoneDisplay}.`,
-  electric: `${ELECTRIC.name}, Coldspring, TX 77331. Licensed and insured. ${ELECTRIC.licenseLabel} ${ELECTRIC.license}. Call or text ${ELECTRIC.phoneDisplay}.`,
-  construction: `${CONSTRUCTION.name}, Coldspring, TX 77331. General contractor. ${CONSTRUCTION.licenseLabel} ${CONSTRUCTION.license}. Call or text ${CONSTRUCTION.phoneDisplay}.`,
+  electric: `${ELECTRIC.name}, Coldspring, TX 77331. Licensed and insured. ${ELECTRIC.licenseLabel} ${ELECTRIC.license}, ${ELECTRIC.masterLicenseLabel} ${ELECTRIC.masterLicense}. Call or text ${ELECTRIC.phoneDisplay}.`,
+  construction: `${CONSTRUCTION.name}, Coldspring, TX 77331. General contractor. Call or text ${CONSTRUCTION.phoneDisplay}.`,
 };
 
 function noWrapNumbers(html) {

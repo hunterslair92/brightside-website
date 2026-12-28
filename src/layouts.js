@@ -1,4 +1,4 @@
-import { copyButton, licenseLink, linkFacts, phoneLink } from './contact.js';
+import { copyButton, licenseLink, linkFacts, masterLicenseLink, phoneLink } from './contact.js';
 import { tradeById } from './data.js';
 import { ownerPhoto } from './data/media.ts';
 import { estimateMarkup } from './estimate.js';
@@ -70,7 +70,7 @@ export function footerMarkup(viewId = 'both') {
       <footer class="site-footer brand-footer brand-footer--trade">
         ${finalLogoPlate(`${trade.id}.png`, trade.logoAlt, 'logo-crop--footer', { lazy: true })}
         <p>${trade.name}, Coldspring, TX</p>
-        ${trade.license ? `<p>${trade.licenseLabel} ${licenseLink(trade)}</p>` : ''}
+        ${trade.license ? `<p>Texas Electrical Contractor ${licenseLink()} · Master Electrician ${masterLicenseLink()}</p>` : ''}
         <p class="brand-footer__phones">${phoneLink(trade)}</p>
         <p class="contact-meta brand-footer__links">
           <a href="mailto:${trade.email}">${trade.email}</a>
@@ -162,7 +162,7 @@ function tradeTrust(trade) {
     return `
       <div class="trade-identity__trust">
         <p>Licensed and insured</p>
-        <p>${trade.licenseLabel} ${licenseLink(trade)}</p>
+        <p>Texas Electrical Contractor ${licenseLink()} · Master Electrician ${masterLicenseLink()}</p>
         <p>East Texas residential · Statewide commercial</p>
       </div>
     `;
@@ -170,8 +170,8 @@ function tradeTrust(trade) {
   return `
     <div class="trade-identity__trust">
       <p>Residential and commercial</p>
-      <p>${trade.licenseLabel} ${licenseLink(trade)}</p>
-      <p>New construction and remodels · East Texas and North Houston</p>
+      <p>New construction and remodels</p>
+      <p>East Texas and North Houston</p>
     </div>
   `;
 }
