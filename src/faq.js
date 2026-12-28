@@ -1,8 +1,8 @@
 /* Plain text only. The page adds links, and the build writes the same text to FAQ structured data. */
 export const FAQ = {
   electric: [
-    ['Who runs Brightside Electric?', 'Justin West. He owns Brightside Electric LLC and is a Texas Master Electrician.'],
-    ['Is Brightside Electric licensed and insured?', 'Yes. Brightside Electric LLC is licensed and insured. You can look up our Texas Electrical Contractor license, EC-35939, on the TDLR website.'],
+    ['Who runs Brightside Electric?', 'Justin West. He owns Brightside Electric LLC and is a Texas Master Electrician (TEML-476850).'],
+    ['Is Brightside Electric licensed and insured?', 'Yes. Brightside Electric LLC is licensed and insured. You can look up our Texas Electrical Contractor license, TECL-35939, and Master Electrician license, TEML-476850, on the TDLR website.'],
     ['What area does Brightside Electric serve?', 'We serve East Texas residential customers around Coldspring, and commercial electrical customers across Texas.'],
     ['How do I ask for a free estimate?', 'Fill out the estimate form on this page, or call or text 936-689-9547.'],
   ],

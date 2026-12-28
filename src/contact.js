@@ -8,6 +8,10 @@ export function licenseLink() {
   return `<a class="license" href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Verify Texas Electrical Contractor license ${ELECTRIC.license} on TDLR">${ELECTRIC.license}</a>`;
 }
 
+export function masterLicenseLink() {
+  return `<a class="license" href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Verify Texas Master Electrician license ${ELECTRIC.masterLicense} on TDLR">${ELECTRIC.masterLicense}</a>`;
+}
+
 export function phoneLink(trade) {
   return `<a class="phone" href="${trade.phoneTel}">${trade.phoneDisplay}</a>`;
 }
@@ -16,6 +20,7 @@ export function phoneLink(trade) {
 export function linkFacts(text) {
   return escapeHtml(text)
     .replaceAll(ELECTRIC.license, licenseLink())
+    .replaceAll(ELECTRIC.masterLicense, masterLicenseLink())
     .replaceAll(ELECTRIC.phoneDisplay, phoneLink(ELECTRIC))
     .replaceAll(CONSTRUCTION.phoneDisplay, phoneLink(CONSTRUCTION));
 }
