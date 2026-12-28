@@ -43,7 +43,7 @@ function aggregateRating(tradeId) {
 const electric = company(ELECTRIC, {
   '@type': 'Electrician',
   aggregateRating: aggregateRating('electric'),
-  description: 'Residential and commercial electrical contractor in Coldspring, Texas. New construction, remodeling, service calls, and free estimates. Licensed and insured. Texas Electrical Contractor TECL-35939.',
+  description: 'Residential and commercial electrical contractor in Coldspring, Texas. New construction, remodeling, service calls, and free estimates. Licensed and insured. Texas Master Electrician TMEL-476850.',
   areaServed: [
     {
       '@type': 'GeoCircle',
@@ -53,24 +53,22 @@ const electric = company(ELECTRIC, {
     { '@type': 'AdministrativeArea', name: 'Texas' },
     ...cities(ELECTRIC_GROUPS),
   ],
-  hasCredential: [
-    {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'license',
-      name: 'Texas Electrical Contractor TECL-35939',
-    },
-    {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'license',
-      name: 'Texas Master Electrician TEML-476850',
-    },
-  ],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: 'Texas Master Electrician TMEL-476850',
+  },
 });
 
 const construction = company(CONSTRUCTION, {
   '@type': 'GeneralContractor',
   aggregateRating: aggregateRating('construction'),
-  description: 'General contractor in Coldspring, Texas. New construction, remodels, residential, commercial, electrical, HVAC, plumbing, landscaping, concrete, painting, septic, and roofing.',
+  description: 'General contractor in Coldspring, Texas. New construction, remodels, residential, commercial, electrical, HVAC, plumbing, landscaping, concrete, painting, septic, and roofing. Texas Electrical Contractor TECL-35939.',
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: 'Texas Electrical Contractor TECL-35939',
+  },
   areaServed: [
     ...CONSTRUCTION_GROUPS.flatMap((group) => group.counties).map((name) => ({ '@type': 'AdministrativeArea', name: `${name} County, TX` })),
     ...cities(CONSTRUCTION_GROUPS),

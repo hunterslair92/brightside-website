@@ -72,16 +72,17 @@ const cards = {
     body: `
       <img src="${await logo('electric')}" width="650" />
       <h1 style="margin-top: 0">${ELECTRIC.headline}</h1>
-      <p style="margin: 12px 0 26px">Texas Electrical Contractor ${ELECTRIC.license}</p>
+      <p style="margin: 12px 0 26px">${ELECTRIC.licenseLabel} ${ELECTRIC.license}</p>
       <div class="phone" style="color: ${YELLOW}">${ELECTRIC.phoneDisplay}</div>`,
   }),
   'og-construction': page({
     background: '#150f1c',
     bar: ORCHID,
     body: `
-      <img src="${await logo('construction')}" width="880" />
-      <h1 style="margin-top: 8px">${CONSTRUCTION.headline}</h1>
-      <div class="phone" style="margin-top: 30px; color: ${ORCHID}">${CONSTRUCTION.phoneDisplay}</div>`,
+      <img src="${await logo('construction')}" width="650" />
+      <h1 style="margin-top: 0">${CONSTRUCTION.headline}</h1>
+      <p style="margin: 12px 0 26px">${CONSTRUCTION.licenseLabel} ${CONSTRUCTION.license}</p>
+      <div class="phone" style="color: ${ORCHID}">${CONSTRUCTION.phoneDisplay}</div>`,
   }),
 };
 

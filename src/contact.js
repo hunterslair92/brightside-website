@@ -4,12 +4,8 @@ import { icon } from './icons.js';
 
 const LICENSE_URL = 'https://www.tdlr.texas.gov/LicenseSearch/';
 
-export function licenseLink() {
-  return `<a class="license" href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Verify Texas Electrical Contractor license ${ELECTRIC.license} on TDLR">${ELECTRIC.license}</a>`;
-}
-
-export function masterLicenseLink() {
-  return `<a class="license" href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Verify Texas Master Electrician license ${ELECTRIC.masterLicense} on TDLR">${ELECTRIC.masterLicense}</a>`;
+export function licenseLink(trade = ELECTRIC) {
+  return `<a class="license" href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" aria-label="Verify ${trade.licenseLabel} license ${trade.license} on TDLR">${trade.license}</a>`;
 }
 
 export function phoneLink(trade) {
@@ -19,8 +15,8 @@ export function phoneLink(trade) {
 /* Turns the license number and both phone numbers in plain copy into links that never split at a hyphen. */
 export function linkFacts(text) {
   return escapeHtml(text)
-    .replaceAll(ELECTRIC.license, licenseLink())
-    .replaceAll(ELECTRIC.masterLicense, masterLicenseLink())
+    .replaceAll(ELECTRIC.license, licenseLink(ELECTRIC))
+    .replaceAll(CONSTRUCTION.license, licenseLink(CONSTRUCTION))
     .replaceAll(ELECTRIC.phoneDisplay, phoneLink(ELECTRIC))
     .replaceAll(CONSTRUCTION.phoneDisplay, phoneLink(CONSTRUCTION));
 }
