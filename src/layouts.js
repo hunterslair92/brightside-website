@@ -83,7 +83,7 @@ export function footerMarkup(viewId = 'both') {
   }
   return `
     <footer class="site-footer brand-footer brand-footer--landing">
-      <img class="landing-footer__logo" src="/logos/final/brightside-combined-footer-2026.png" alt="Brightside Construction &amp; Electric · Building Your Future · Lighting the Way" width="2172" height="536" />
+      <img class="landing-footer__logo" src="/logos/final/brightside-combined-footer-split.png" alt="Brightside Construction &amp; Electric · Building Your Future · Lighting the Way" width="2172" height="536" />
       <p>Coldspring, TX</p>
     </footer>
   `;
