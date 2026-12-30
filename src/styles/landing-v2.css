@@ -303,9 +303,9 @@
 
 .landing-footer__logo {
   display: block;
-  width: auto;
-  height: 82px;
-  aspect-ratio: 1600 / 461;
+  width: min(520px, 100%);
+  height: auto;
+  aspect-ratio: 2172 / 536;
 }
 
 .site[data-view='both'] .site-footer.brand-footer--landing p {
@@ -404,7 +404,7 @@
   }
 
   .landing-footer__logo {
-    height: 62px;
+    width: min(360px, 100%);
   }
 }
 
