@@ -10,7 +10,7 @@ const NOSCRIPT = {
 };
 
 function noWrapNumbers(html) {
-  return html.replace(/936-\d{3}-\d{4}|(?:TECL|TMEL)-\d+/g, '<span style="white-space: nowrap;">$&</span>');
+  return html.replace(/936-\d{3}-\d{4}|(?:TECL|TEML)-\d+/g, '<span style="white-space: nowrap;">$&</span>');
 }
 
 function head(viewId) {

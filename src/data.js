@@ -6,7 +6,7 @@ export const ELECTRIC = {
   role: 'Master Electrician',
   license: 'TECL-35939',
   licenseLabel: 'Texas Electrical Contractor',
-  masterLicense: 'TMEL-476850',
+  masterLicense: 'TEML-476850',
   masterLicenseLabel: 'Texas Master Electrician',
   phoneDisplay: '936-689-9547',
   phoneTel: 'tel:+19366899547',

@@ -12,10 +12,10 @@ export const VIEW_META = {
   },
   electric: {
     title: 'Licensed electrician in Coldspring, TX | Brightside Electric LLC',
-    description: 'Brightside Electric LLC is a licensed and insured electrician in Coldspring, TX, license TECL-35939. Justin West is a Texas Master Electrician (TMEL-476850). Call or text 936-689-9547 for a free estimate.',
+    description: 'Brightside Electric LLC is a licensed and insured electrician in Coldspring, TX, license TECL-35939. Justin West is a Texas Master Electrician (TEML-476850). Call or text 936-689-9547 for a free estimate.',
     canonical: `${SITE_ORIGIN}/electric`,
     image: `${SITE_ORIGIN}/og-electric.png`,
-    imageAlt: 'Brightside Electric logo, licensed electrician in Coldspring, TX, TECL-35939, TMEL-476850, 936-689-9547',
+    imageAlt: 'Brightside Electric logo, licensed electrician in Coldspring, TX, TECL-35939, TEML-476850, 936-689-9547',
     themeColor: '#11100a',
     preload: ['/logos/final/electric.png'],
   },

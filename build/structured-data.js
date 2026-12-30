@@ -43,7 +43,7 @@ function aggregateRating(tradeId) {
 const electric = company(ELECTRIC, {
   '@type': 'Electrician',
   aggregateRating: aggregateRating('electric'),
-  description: 'Residential and commercial electrical contractor in Coldspring, Texas. New construction, remodeling, service calls, and free estimates. Licensed and insured. Texas Electrical Contractor TECL-35939 and Texas Master Electrician TMEL-476850.',
+  description: 'Residential and commercial electrical contractor in Coldspring, Texas. New construction, remodeling, service calls, and free estimates. Licensed and insured. Texas Electrical Contractor TECL-35939 and Texas Master Electrician TEML-476850.',
   areaServed: [
     {
       '@type': 'GeoCircle',
@@ -62,7 +62,7 @@ const electric = company(ELECTRIC, {
     {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'license',
-      name: 'Texas Master Electrician TMEL-476850',
+      name: 'Texas Master Electrician TEML-476850',
     },
   ],
 });
