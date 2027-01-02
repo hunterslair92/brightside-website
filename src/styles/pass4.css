@@ -814,3 +814,49 @@ a.license {
     transition: none;
   }
 }
+
+/* Electric top card */
+.trade-identity.door-card--electric > .trade-identity__copy {
+  min-width: 0;
+}
+
+.trade-identity.door-card--electric > .trade-identity__trust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .trade-identity.door-card--electric {
+    display: grid;
+    grid-template-columns: auto 1fr minmax(300px, auto);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .trade-identity.door-card--electric > .trade-identity__logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .trade-identity.door-card--electric > .trade-identity__copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .trade-identity.door-card--electric > .trade-identity__trust {
+    grid-column: 3;
+    grid-row: 1;
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .trade-identity.door-card--electric h1 {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}

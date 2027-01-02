@@ -162,8 +162,10 @@ function tradeTrust(trade) {
     return `
       <div class="trade-identity__trust">
         <p>Licensed and insured</p>
-        <p>Texas Electrical Contractor ${licenseLink()} · Master Electrician ${masterLicenseLink()}</p>
-        <p>East Texas residential · Statewide commercial</p>
+        <p>Texas Electrical Contractor ${licenseLink()}</p>
+        <p>Master Electrician ${masterLicenseLink()}</p>
+        <p>East Texas residential</p>
+        <p>Statewide commercial</p>
       </div>
     `;
   }
